@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scholarship Exam - Email Topic</title>
+  <style>
+    :root {
+      --primary: #1b4d3e;       /* Deep Forest Green - No Blue */
+      --secondary: #2c6e49;
+      --accent: #d4af37;        /* Gold */
+      --bg: #f5f7f5;
+      --card-bg: #ffffff;
+      --text: #212529;
+      --wrong: #c92a2a;
+      --correct: #2b8a3e;
+      --border: #dcdfdc;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 15px;
+    }
+
+    .container {
+      max-width: 750px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border: 2px solid var(--border);
+    }
+
+    .header {
+      background-color: var(--primary);
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    .header h1 {
+      margin: 0 0 5px 0;
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .header h2 {
+      margin: 0 0 8px 0;
+      font-size: 16px;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 14px;
+      opacity: 0.95;
+    }
+
+    .content-pad {
+      padding: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label.field-label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: var(--primary);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+    }
+
+    /* Email Graphic / Interface Box */
+    .email-mockup {
+      background: #fafafa;
+      border: 1.5px solid #d0d7de;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-family: monospace;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .email-field {
+      border-bottom: 1px dashed #e1e4e8;
+      padding: 3px 0;
+    }
+
+    .email-field:last-child {
+      border-bottom: none;
+    }
+
+    .tag {
+      font-weight: bold;
+      color: var(--primary);
+      display: inline-block;
+      width: 95px;
+    }
+
+    .attachment-pill {
+      background: #e8f5e9;
+      color: #1b5e20;
+      padding: 3px 8px;
+      border-radius: 4px;
+      border: 1px solid #c8e6c9;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    .question-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 25px;
+    }
+
+    .question-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #111;
+    }
+
+    .marks-badge {
+      float: right;
+      background: #eef2ee;
+      color: var(--primary);
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    .option {
+      display: block;
+      padding: 10px 12px;
+      margin: 8px 0;
+      border: 1.5px solid #eaeaea;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14.5px;
+      transition: all 0.2s;
+    }
+
+    .option:hover {
+      background: #f9fbf9;
+      border-color: var(--secondary);
+    }
+
+    .option input {
+      margin-right: 10px;
+      accent-color: var(--primary);
+    }
+
+    .btn-submit {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 14px 28px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 6px;
+      cursor: pointer;
+      width: 100%;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-submit:hover {
+      background: var(--secondary);
+    }
+
+    /* Result Certificate Screen */
+    #result-view {
+      display: none;
+    }
+
+    .result-card {
+      background: #fff;
+      border: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 25px 15px;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .result-school {
+      font-size: 20px;
+      font-weight: bold;
+      color: var(--primary);
+      text-transform: uppercase;
+    }
+
+    .result-student-name {
+      font-size: 22px;
+      font-weight: 700;
+      margin: 15px 0 5px 0;
+      color: #222;
+    }
+
+    .result-score-box {
+      background: #f4f8f5;
+      display: inline-block;
+      padding: 15px 35px;
+      border-radius: 8px;
+      margin: 15px 0;
+      border: 1px solid var(--secondary);
+    }
+
+    .result-score-box .score-number {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--correct);
+    }
+
+    .screenshot-notice {
+      color: #666;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    /* Feedback styling */
+    .answer-feedback {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .correct-box {
+      background: #e8f5e9;
+      color: var(--correct);
+      border-left: 4px solid var(--correct);
+    }
+
+    .wrong-box {
+      background: #ffebee;
+      color: var(--wrong);
+      border-left: 4px solid var(--wrong);
+    }
+
+    #closed-view {
+      display: none;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--wrong);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Header -->
+  <div class="header">
+    <h1>MUDHOJI HIGH SCHOOL, PHALTAN</h1>
+    <h2>Class 7 Scholarship Exam | Topic: Email</h2>
+    <p>Total Marks: 30 &nbsp;|&nbsp; 15 Questions (2 Marks Each)</p>
+  </div>
+
+  <!-- If test is closed -->
+  <div id="closed-view">
+    <h2>Notice: Test has ended!</h2>
+    <p>The submission window for this test is currently closed by the teacher.</p>
+  </div>
+
+  <!-- Form Page -->
+  <div id="test-view" class="content-pad">
+    <div class="form-group">
+      <label class="field-label" for="studentName">Student Full Name (विद्यार्थ्याचे पूर्ण नाव): *</label>
+      <input type="text" id="studentName" placeholder="Enter First Name, Father Name, Surname" required>
+    </div>
+
+    <form id="quizForm">
+      <div id="questionsContainer"></div>
+      <button type="submit" class="btn-submit">Submit Test & View Marks</button>
+    </form>
+  </div>
+
+  <!-- Results View (Screenshot Screen) -->
+  <div id="result-view" class="content-pad">
+    <div class="result-card" id="capture-zone">
+      <div class="result-school">MUDHOJI HIGH SCHOOL, PHALTAN</div>
+      <div style="font-size: 14px; color: #555; margin-top: 4px;">Standard 7 Scholarship Practice Test</div>
+      
+      <div class="result-student-name" id="resName">Student Name</div>
+      
+      <div class="result-score-box">
+        <div style="font-size: 13px; font-weight: bold; color: #555; text-transform: uppercase;">Total Score Obtained</div>
+        <div class="score-number" id="resScore">00 / 30</div>
+      </div>
+
+      <div class="screenshot-notice">
+        📸 टेक स्क्रीनशॉट (Take Screenshot) आणि तुमच्या व्हॉट्सॲप ग्रुपवर पाठवा.
+      </div>
+    </div>
+
+    <h3 style="color: var(--primary); border-bottom: 2px solid var(--border); padding-bottom: 8px;">Detailed Answer Review (उत्तरे व स्पष्टीकरण)</h3>
+    <div id="reviewContainer"></div>
+  </div>
+</div>
+
+<script>
+  /* ========================================================
+     TEACHER SETTING:
+     testIsOpen = true  -> टेस्ट चालू राहील.
+     testIsOpen = false -> टेस्ट बंद होईल (विद्यार्थ्यांना मेसेज दिसेल).
+  ======================================================== */
+  const testIsOpen = true; 
+
+  const questionsData = [
+    {
+      q: "In the given email image, who is the sender of this message?",
+      options: ["ramesh.kadam@school.edu", "anita.deshmukh@vidya.org", "headmaster@school.edu", "supervisor@board.org"],
+      ans: 1
+    },
+    {
+      q: "Identify the primary recipient ('To') of this email.",
+      options: ["anita.deshmukh@vidya.org", "supervisor@board.org", "ramesh.kadam@school.edu", "headmaster@school.edu"],
+      ans: 2
+    },
+    {
+      q: "What does the abbreviation 'Cc' stand for in this email header?",
+      options: ["Central Copy", "Carbon Copy", "Computer Contact", "Correct Code"],
+      ans: 1
+    },
+    {
+      q: "Which email address is placed in the 'Bcc' field?",
+      options: ["headmaster@school.edu", "anita.deshmukh@vidya.org", "supervisor@board.org", "ramesh.kadam@school.edu"],
+      ans: 2
+    },
+    {
+      q: "What is the full form of 'Bcc' in an email system?",
+      options: ["Blind Carbon Copy", "Black Carbon Copy", "Backup Contact Copy", "Bulk Communication Copy"],
+      ans: 0
+    },
+    {
+      q: "What is the topic mentioned in the 'Subject' line of this email?",
+      options: ["Annual Sports Meet", "Exam Timetable Download", "Scholarship Exam Schedule 2026", "Teacher Meeting Notice"],
+      ans: 2
+    },
+    {
+      q: "What type of file is attached to this email as an attachment?",
+      options: ["A photo (.jpeg)", "An audio file (.mp3)", "A document (.pdf)", "A video file (.mp4)"],
+      ans: 2
+    },
+    {
+      q: "Which symbol is universally used to attach a file in an email interface?",
+      options: ["Scissors icon (✂)", "Paperclip icon (📎)", "Star icon (⭐)", "Magnifying glass (🔍)"],
+      ans: 1
+    },
+    {
+      q: "In the sender's address 'anita.deshmukh@vidya.org', which part is the domain name?",
+      options: ["anita.deshmukh", "@", "vidya.org", ".org only"],
+      ans: 2
+    },
+    {
+      q: "Which character separates the username from the domain name in an email ID?",
+      options: ["#", "&", "@", "%"],
+      ans: 2
+    },
+    {
+      q: "Will the recipient in 'To' (Ramesh Kadam) be able to see the address in 'Bcc'?",
+      options: ["Yes, always", "No, Bcc addresses remain invisible to other recipients", "Only if high-speed internet is available", "Only after 24 hours"],
+      ans: 1
+    },
+    {
+      q: "Where is an unsent or incomplete email automatically saved?",
+      options: ["Spam", "Trash", "Drafts", "Sent"],
+      ans: 2
+    },
+    {
+      q: "In which folder can the sender check whether the email was sent successfully?",
+      options: ["Outbox / Sent", "Inbox", "Spam", "Starred"],
+      ans: 0
+    },
+    {
+      q: "Unwanted advertisements and suspicious promotional emails are categorized as:",
+      options: ["Primary", "Spam / Junk", "Important", "Starred"],
+      ans: 1
+    },
+    {
+      q: "What does the word 'Email' stand for?",
+      options: ["Easy Mail", "Electric Message", "Electronic Mail", "Express Mail"],
+      ans: 2
+    }
+  ];
+
+  // Common Header Template Mockup
+  const emailMockupHtml = `
+    <div class="email-mockup">
+      <div class="email-field"><span class="tag">From:</span> anita.deshmukh@vidya.org</div>
+      <div class="email-field"><span class="tag">To:</span> ramesh.kadam@school.edu</div>
+      <div class="email-field"><span class="tag">Cc:</span> headmaster@school.edu</div>
+      <div class="email-field"><span class="tag">Bcc:</span> supervisor@board.org</div>
+      <div class="email-field"><span class="tag">Subject:</span> Scholarship Exam Schedule 2026</div>
+      <div class="email-field"><span class="tag">Attachment:</span> <span class="attachment-pill">📎 Exam_Timetable.pdf (240 KB)</span></div>
+      <div class="email-field"><span class="tag">Date:</span> 23 September 2026, 10:30 AM</div>
+    </div>
+  `;
+
+  window.onload = function() {
+    if (!testIsOpen) {
+      document.getElementById('test-view').style.display = 'none';
+      document.getElementById('closed-view').style.display = 'block';
+      return;
+    }
+
+    const container = document.getElementById('questionsContainer');
+    questionsData.forEach((item, index) => {
+      let qBox = document.createElement('div');
+      qBox.className = 'question-card';
+      
+      let optionsHtml = '';
+      item.options.forEach((opt, optIndex) => {
+        optionsHtml += `
+          <label class="option">
+            <input type="radio" name="q${index}" value="${optIndex}" required>
+            ${String.fromCharCode(65 + optIndex)}) ${opt}
+          </label>
+        `;
+      });
+
+      qBox.innerHTML = `
+        <span class="marks-badge">2 Marks</span>
+        ${emailMockupHtml}
+        <div class="question-title">Q.${index + 1} ${item.q}</div>
+        ${optionsHtml}
+      `;
+      container.appendChild(qBox);
+    });
+  };
+
+  document.getElementById('quizForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const nameInput = document.getElementById('studentName').value.trim();
+    if (!nameInput) {
+      alert("कृपया आधी पूर्ण नाव भरा!");
+      return;
+    }
+
+    let score = 0;
+    const reviewContainer = document.getElementById('reviewContainer');
+    reviewContainer.innerHTML = '';
+
+    questionsData.forEach((item, index) => {
+      const selected = document.querySelector(`input[name="q${index}"]:checked`);
+      const selectedVal = selected ? parseInt(selected.value) : -1;
+      const isCorrect = (selectedVal === item.ans);
+
+      if (isCorrect) score += 2;
+
+      let revBox = document.createElement('div');
+      revBox.className = 'question-card';
+      revBox.innerHTML = `
+        <div class="question-title">Q.${index + 1} ${item.q}</div>
+        <div style="font-size: 14px; margin-bottom: 6px;"><b>तुमची निवड:</b> ${selectedVal !== -1 ? item.options[selectedVal] : 'सोडवला नाही'}</div>
+        <div class="answer-feedback ${isCorrect ? 'correct-box' : 'wrong-box'}" style="display:block;">
+          ${isCorrect ? '✔ बरोबर उत्तर! (+2 Marks)' : `✖ चुकीचे उत्तर! योग्य उत्तर: <b>${item.options[item.ans]}</b>`}
+        </div>
+      `;
+      reviewContainer.appendChild(revBox);
+    });
+
+    // Populate Results
+    document.getElementById('test-view').style.display = 'none';
+    document.getElementById('result-view').style.display = 'block';
+    document.getElementById('resName').innerText = nameInput;
+    document.getElementById('resScore').innerText = `${score} / 30`;
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>

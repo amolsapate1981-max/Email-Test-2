@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MUDHOJI HIGH SCHOOL, PHALTAN - SCHOLARSHIP ENGLISH PRACTICE F.L.T. 1</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans Devanagari & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+            background-color: #f1f5f9;
+            color: #1e293b;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .option-label {
+            transition: all 0.2s ease;
+        }
+        .option-input:checked + .option-label {
+            background-color: #eff6ff;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 1px #3b82f6;
+        }
+        /* Smooth scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-12">
+
+    <!-- Top Header Banner -->
+    <header class="bg-gradient-to-r from-indigo-700 via-blue-700 to-blue-600 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-3xl mx-auto px-4 py-3 sm:py-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                    <span class="inline-block bg-blue-500/40 text-blue-50 text-xs font-semibold px-2.5 py-0.5 rounded-full border border-blue-400/30 mb-1">
+                        इयत्ता ७ वी शिष्यवृत्ती सराव परीक्षा (Class 7th)
+                    </span>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-wide leading-snug uppercase">
+                        MUDHOJI HIGH SCHOOL, PHALTAN
+                    </h1>
+                    <p class="text-amber-300 text-xs sm:text-sm font-bold tracking-wide uppercase mt-0.5">
+                        SCHOLARSHIP ENGLISH PRACTICE F.L.T. 1
+                    </p>
+                </div>
+                <div class="flex items-center gap-3 bg-white/10 backdrop-blur-sm px-3 py-2 rounded-xl border border-white/15 self-start sm:self-center">
+                    <div class="text-center">
+                        <div class="text-[11px] text-blue-200 uppercase tracking-wider">एकूण प्रश्न</div>
+                        <div class="text-base sm:text-lg font-bold">२५</div>
+                    </div>
+                    <div class="h-7 w-px bg-white/20"></div>
+                    <div class="text-center">
+                        <div class="text-[11px] text-blue-200 uppercase tracking-wider">एकूण गुण</div>
+                        <div class="text-base sm:text-lg font-bold">५०</div>
+                    </div>
+                    <div class="h-7 w-px bg-white/20"></div>
+                    <div class="text-center">
+                        <div class="text-[11px] text-blue-200 uppercase tracking-wider">सोडवलेले</div>
+                        <div id="progress-counter" class="text-base sm:text-lg font-bold text-amber-300">0/25</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 pt-6">
+
+        <!-- Scorecard Summary (Hidden until submission) -->
+        <section id="scorecard-section" class="hidden mb-8 bg-white rounded-2xl shadow-md border-2 border-indigo-500 overflow-hidden">
+            <div class="bg-indigo-600 text-white px-5 py-4 flex items-center justify-between">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-bold flex items-center gap-2">
+                        <span>🏆</span> निकाल पत्रक (Result Scorecard)
+                    </h2>
+                    <p id="result-student-info" class="text-indigo-100 text-sm mt-0.5"></p>
+                </div>
+                <div id="result-badge" class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide bg-white text-indigo-700">
+                    Completed
+                </div>
+            </div>
+
+            <div class="p-5 sm:p-6">
+                <!-- Score Highlights Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6">
+                    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-3.5 text-center">
+                        <div class="text-xs font-medium text-indigo-600 mb-1">मिळालेले गुण (Score)</div>
+                        <div id="score-display" class="text-2xl sm:text-3xl font-extrabold text-indigo-700">0 / 50</div>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-100 rounded-xl p-3.5 text-center">
+                        <div class="text-xs font-medium text-emerald-600 mb-1">बरोबर उत्तरे (Correct)</div>
+                        <div id="correct-count" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0</div>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-100 rounded-xl p-3.5 text-center">
+                        <div class="text-xs font-medium text-rose-600 mb-1">चुकलेले / रिकामे (Wrong)</div>
+                        <div id="wrong-count" class="text-2xl sm:text-3xl font-extrabold text-rose-700">0</div>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-100 rounded-xl p-3.5 text-center">
+                        <div class="text-xs font-medium text-amber-700 mb-1">टक्केवारी (Percentage)</div>
+                        <div id="percentage-display" class="text-2xl sm:text-3xl font-extrabold text-amber-700">0%</div>
+                    </div>
+                </div>
+
+                <!-- Feedback Message & Actions -->
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-100">
+                    <p id="encouragement-msg" class="text-sm font-medium text-slate-700 text-center sm:text-left">
+                        खाली प्रत्येक प्रश्नाचे विश्लेषण दिले आहे. हिरव्या रंगात बरोबर आणि लाल रंगात चुकलेले प्रश्न पहा.
+                    </p>
+                    <div class="flex items-center gap-2.5 w-full sm:w-auto justify-center">
+                        <button type="button" onclick="shareResultOnWhatsApp()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+                            <span>📲</span> निकाल शेअर करा
+                        </button>
+                        <button type="button" onclick="resetQuiz()" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+                            <span>🔄</span> पुन्हा सोडवा
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Details Card -->
+        <section id="student-details-card" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 mb-6">
+            <h2 class="text-base font-bold text-slate-800 mb-3 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 inline-flex items-center justify-center text-sm">👨‍🎓</span>
+                विद्यार्थ्याची माहिती (Student Details)
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="student-name" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                        विद्यार्थ्याचे पूर्ण नाव <span class="text-rose-500">*</span>
+                    </label>
+                    <input type="text" id="student-name" placeholder="उदा. आरव संतोष पाटील"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                </div>
+                <div>
+                    <label for="student-school" class="block text-xs font-semibold text-slate-600 mb-1.5">
+                        तुकडी / हजेरी क्रमांक (Division / Roll No. - ऐच्छिक)
+                    </label>
+                    <input type="text" id="student-school" placeholder="उदा. इ. ७ वी - अ / रोल नं. १५"
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                </div>
+            </div>
+            <p id="name-warning" class="hidden text-xs font-medium text-rose-600 mt-2">
+                ⚠️ कृपया चाचणी सबमिट करण्यापूर्वी विद्यार्थ्याचे नाव प्रविष्ट करा.
+            </p>
+        </section>
+
+        <!-- Instructions Note -->
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 mb-6 flex items-start gap-3 text-xs sm:text-sm text-amber-900">
+            <span class="text-lg leading-none">💡</span>
+            <div>
+                <strong>सूचना:</strong> सर्व २५ प्रश्न सोडवणे आवश्यक आहे. प्रत्येक बरोबर उत्तरास <strong>२ गुण</strong> मिळतील. सर्व प्रश्न सोडवून झाल्यावर सर्वात खालील <strong>"चाचणी सबमिट करा"</strong> बटणावर क्लिक करा.
+            </div>
+        </div>
+
+        <!-- Quiz Questions Container -->
+        <form id="quiz-form" class="space-y-5">
+            <!-- Questions will be dynamically injected here by JavaScript -->
+        </form>
+
+        <!-- Submit Section -->
+        <div id="submit-container" class="mt-8 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 text-center">
+            <p id="unanswered-warning" class="hidden text-sm font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5 mb-4">
+                ⚠️ तुम्ही अद्याप काही प्रश्न सोडवलेले नाहीत. तरीही चाचणी सबमिट करायची आहे का?
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                <button type="button" id="submit-btn" onclick="handleQuizSubmit(false)"
+                    class="w-full sm:w-auto min-w-[240px] bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-base px-8 py-3.5 rounded-xl shadow-md hover:shadow-lg transition transform active:scale-[0.99] cursor-pointer">
+                    ✅ Submit Test / चाचणी सबमिट करा
+                </button>
+                <button type="button" id="confirm-submit-btn" onclick="handleQuizSubmit(true)"
+                    class="hidden w-full sm:w-auto bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm px-6 py-3.5 rounded-xl shadow-md transition cursor-pointer">
+                    होय, आत्ताच सबमिट करा
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Custom Toast / Message Box -->
+    <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-sm font-medium px-5 py-3 rounded-full shadow-xl transition-opacity duration-300">
+        मेसेज कॉपी झाला आहे!
+    </div>
+
+    <script>
+        // Complete Dataset of 25 English Scholarship Questions
+        const quizData = [
+            {
+                id: 1,
+                question: 'Choose the correct synonym of "Ancient"',
+                options: ['Modern', 'Old', 'Recent', 'Fresh'],
+                correct: 2 // 1-indexed (Old)
+            },
+            {
+                id: 2,
+                question: 'Choose the correct opposite word of "Brave"',
+                options: ['Bold', 'Courageous', 'Cowardly', 'Strong'],
+                correct: 3 // Cowardly
+            },
+            {
+                id: 3,
+                question: 'Choose the correct homophone to complete the sentence.<br><span class="font-normal text-slate-700">She cannot ______ the heavy bag.</span>',
+                options: ['bare', 'bear', 'beer', 'boar'],
+                correct: 2 // bear
+            },
+            {
+                id: 4,
+                question: 'Choose the correct one word substitute.<br><span class="font-normal text-slate-700">"A person who writes poems."</span>',
+                options: ['Singer', 'Writer', 'Poet', 'Artist'],
+                correct: 3 // Poet
+            },
+            {
+                id: 5,
+                question: 'Choose the correct word formation.<br><span class="font-normal text-slate-700">Help - ______</span>',
+                options: ['Helpful', 'Helpness', 'Helply', 'Helpion'],
+                correct: 1 // Helpful
+            },
+            {
+                id: 6,
+                question: 'Choose the correct phrase.<br><span class="font-normal text-slate-700">He works very hard to make both ends meet.</span>',
+                options: ['To become rich', 'To earn enough money to live', 'To spend more money', 'To waste time'],
+                correct: 2 // To earn enough money to live
+            },
+            {
+                id: 7,
+                question: 'Choose the correct sentence type.<br><span class="font-normal text-slate-700">"Where are you going?"</span>',
+                options: ['Imperative', 'Interrogative', 'Declarative', 'Exclamatory'],
+                correct: 2 // Interrogative
+            },
+            {
+                id: 8,
+                question: 'Identify the part of speech of the underlined word.<br><span class="font-normal text-slate-700">She sings <u class="decoration-2 decoration-blue-600 font-semibold text-slate-900">sweetly</u>.</span>',
+                options: ['Noun', 'Verb', 'Adverb', 'Adjective'],
+                correct: 3 // Adverb
+            },
+            {
+                id: 9,
+                question: 'Choose the correct tense.<br><span class="font-normal text-slate-700">They have completed the project.</span>',
+                options: ['Present Perfect', 'Simple Past', 'Present continuous', 'Future Tense'],
+                correct: 1 // Present Perfect
+            },
+            {
+                id: 10,
+                question: 'Choose the correct modal auxiliary.<br><span class="font-normal text-slate-700">You ______ respect your teachers.</span>',
+                options: ['must', 'may', 'might', 'could'],
+                correct: 1 // must
+            },
+            {
+                id: 11,
+                question: 'Choose the correct preposition.<br><span class="font-normal text-slate-700">The bird flew ______ the river.</span>',
+                options: ['under', 'across', 'between', 'beside'],
+                correct: 2 // across
+            },
+            {
+                id: 12,
+                question: 'Choose the correct punctuation mark.<br><span class="font-normal text-slate-700">Wow ______ What a beautiful painting!</span>',
+                options: ['.', ',', '!', '?'],
+                correct: 3 // !
+            },
+            {
+                id: 13,
+                question: 'Choose the correct indirect speech.<br><span class="font-normal text-slate-700">Riya said, "I like mangoes."</span>',
+                options: [
+                    'Riya said she liked mangoes.',
+                    'Riya says she liked mangoes.',
+                    'Riya said she likes mangoes.',
+                    'Riya said liked mangoes.'
+                ],
+                correct: 1 // Riya said she liked mangoes.
+            },
+            {
+                id: 14,
+                question: 'Choose the correct degree.<br><span class="font-normal text-slate-700">Mount Everest is the ______ mountain in the world.</span>',
+                options: ['high', 'higher', 'highest', 'more high'],
+                correct: 3 // highest
+            },
+            {
+                id: 15,
+                question: 'Rearrange the words to make a meaningful sentence.<br><span class="font-normal text-slate-700">Playing / children / the / park / are / in</span>',
+                options: [
+                    'Children playing are park the in',
+                    'The children are playing in the park',
+                    'Park the children playing are in',
+                    'Are the park children playing in'
+                ],
+                correct: 2 // The children are playing in the park
+            },
+            {
+                id: 16,
+                question: 'Complete the following slogan.<br><span class="font-normal text-slate-700">Today a reader, tomorrow a ______</span>',
+                options: ['dear', 'leader', 'visitor', 'robber'],
+                correct: 2 // leader
+            },
+            {
+                id: 17,
+                question: 'If it is 12:19 in the clock now, then what was the time in that same clock before 30 minutes?',
+                options: ['11.59', '11.29', '11.39', '11.49'],
+                correct: 4 // 11.49
+            },
+            {
+                id: 18,
+                contextBox: `
+                    <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5 mb-4 shadow-sm">
+                        <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-2 flex items-center gap-1.5">
+                            <span>📢</span> Read the following advertisement and answer Q.18 to Q.20:
+                        </div>
+                        <div class="bg-white/90 rounded-xl p-4 border border-amber-200 text-center space-y-1.5">
+                            <h3 class="text-lg sm:text-xl font-extrabold text-indigo-800 tracking-wide">🎪 GRAND SCHOOL FAIR</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm text-slate-700 pt-1">
+                                <p><strong>📅 Date:</strong> 15 June</p>
+                                <p><strong>⏰ Time:</strong> 10 a.m. to 6 p.m</p>
+                                <p class="sm:col-span-2"><strong>📍 Venue:</strong> City School Ground</p>
+                                <p class="sm:col-span-2"><strong>✨ Special Attraction:</strong> Games, Books, Food stalls</p>
+                            </div>
+                            <div class="pt-2">
+                                <span class="inline-block bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full border border-emerald-300">
+                                    🎟️ Entry Fee: Rs. 20 only
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `,
+                question: 'Where will the fair be held?',
+                options: ['City mall', 'City School Ground', 'Railway Station', 'Market'],
+                correct: 2 // City School Ground
+            },
+            {
+                id: 19,
+                question: 'What is the entry fee?',
+                options: ['Rs. 10', 'Rs. 20', 'Rs. 30', 'Free'],
+                correct: 2 // Rs. 20
+            },
+            {
+                id: 20,
+                question: 'What activities are available in the fair?',
+                options: ['Only games', 'Games, books and food stalls', 'Only books', 'Only food stalls'],
+                correct: 2 // Games, books and food stalls
+            },
+            {
+                id: 21,
+                contextBox: `
+                    <div class="bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-300 rounded-2xl p-4 sm:p-5 mb-4 shadow-sm">
+                        <div class="text-xs font-bold uppercase tracking-wider text-emerald-800 mb-2 flex items-center gap-1.5">
+                            <span>📖</span> Read the passage carefully and answer Q.21 to Q.23:
+                        </div>
+                        <div class="bg-white/95 rounded-xl p-4 border border-emerald-200 text-sm sm:text-base leading-relaxed text-slate-800">
+                            "Trees are very important for our environment. They give us oxygen and help to keep the air clean. Trees also provide food and shelter to many animals and birds. They prevent soil erosion and help in maintaining the balance of nature. Therefore, we should plant more trees and protect them."
+                        </div>
+                    </div>
+                `,
+                question: 'Why are trees important for us?',
+                options: ['They produce plastic.', 'They give us oxygen.', 'They make machines.', 'They create buildings.'],
+                correct: 2 // They give us oxygen.
+            },
+            {
+                id: 22,
+                question: 'What do trees provide to animals and birds?',
+                options: ['clothes', 'Food and shelter', 'Toys', 'Houses'],
+                correct: 2 // Food and shelter
+            },
+            {
+                id: 23,
+                question: 'What should we do according to the passage?',
+                options: ['Cut trees', 'Burn forests', 'Plant and protect trees', 'Ignore trees'],
+                correct: 3 // Plant and protect trees
+            },
+            {
+                id: 24,
+                question: 'Identify the figure of speech.<br><span class="font-normal text-slate-700">"The stars danced in the sky."</span>',
+                options: ['Simile', 'Metaphor', 'Personification', 'Hyperbole'],
+                correct: 3 // Personification
+            },
+            {
+                id: 25,
+                question: 'Choose the correct SMS word.<br><span class="font-normal text-slate-700">See you tomorrow</span>',
+                options: ['CUL8R', 'CYTS', 'C U 2MORO', 'CUL'],
+                correct: 3 // C U 2MORO
+            }
+        ];
+
+        let isSubmitted = false;
+        let lastScoreSummary = "";
+
+        // Render all questions on page load
+        function renderQuiz() {
+            const form = document.getElementById('quiz-form');
+            form.innerHTML = '';
+
+            quizData.forEach((item) => {
+                // If question has a preceding context box (Advertisement or Passage), insert it first
+                if (item.contextBox) {
+                    const contextWrapper = document.createElement('div');
+                    contextWrapper.innerHTML = item.contextBox;
+                    form.appendChild(contextWrapper.firstElementChild);
+                }
+
+                const card = document.createElement('div');
+                card.id = `question-card-${item.id}`;
+                card.className = 'bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 transition-all duration-300';
+
+                let optionsHTML = '';
+                item.options.forEach((optText, idx) => {
+                    const optionNum = idx + 1;
+                    const inputId = `q${item.id}_opt${optionNum}`;
+                    optionsHTML += `
+                        <div class="relative">
+                            <input type="radio" id="${inputId}" name="q${item.id}" value="${optionNum}"
+                                onchange="updateProgress()"
+                                class="option-input peer sr-only">
+                            <label for="${inputId}" id="label_${inputId}"
+                                class="option-label flex items-center gap-3 w-full p-3 sm:p-3.5 rounded-xl border border-slate-200 bg-slate-50/60 hover:bg-slate-100/80 cursor-pointer text-sm sm:text-base text-slate-800 select-none">
+                                <span class="w-6 h-6 rounded-full border border-slate-300 bg-white flex items-center justify-center text-xs font-bold text-slate-600 shrink-0 option-circle">
+                                    ${optionNum}
+                                </span>
+                                <span class="flex-1 font-medium">${optText}</span>
+                            </label>
+                        </div>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="flex items-start justify-between gap-3 mb-3.5">
+                        <div class="flex items-start gap-2.5">
+                            <span class="inline-flex items-center justify-center bg-indigo-100 text-indigo-800 font-bold text-xs sm:text-sm px-2.5 py-1 rounded-lg shrink-0 mt-0.5">
+                                Q.${item.id}
+                            </span>
+                            <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                                ${item.question}
+                            </h3>
+                        </div>
+                        <span id="badge-q${item.id}" class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">
+                            २ गुण
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        ${optionsHTML}
+                    </div>
+                    <div id="feedback-q${item.id}" class="hidden mt-3.5 pt-3 border-t text-xs sm:text-sm font-medium"></div>
+                `;
+
+                form.appendChild(card);
+            });
+        }
+
+        // Update live progress counter in top header
+        function updateProgress() {
+            let answeredCount = 0;
+            quizData.forEach((item) => {
+                const selected = document.querySelector(`input[name="q${item.id}"]:checked`);
+                if (selected) answeredCount++;
+            });
+            document.getElementById('progress-counter').textContent = `${answeredCount}/25`;
+
+            // Hide unanswered warning if all 25 answered
+            if (answeredCount === 25) {
+                document.getElementById('unanswered-warning').classList.add('hidden');
+                document.getElementById('confirm-submit-btn').classList.add('hidden');
+            }
+        }
+
+        // Handle Test Submission
+        function handleQuizSubmit(forceSubmit) {
+            if (isSubmitted) return;
+
+            const studentNameInput = document.getElementById('student-name');
+            const studentName = studentNameInput.value.trim();
+            const studentSchool = document.getElementById('student-school').value.trim();
+            const nameWarning = document.getElementById('name-warning');
+
+            // Require Student Name
+            if (!studentName) {
+                nameWarning.classList.remove('hidden');
+                studentNameInput.focus();
+                studentNameInput.classList.add('border-rose-500', 'ring-2', 'ring-rose-200');
+                studentNameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            } else {
+                nameWarning.classList.add('hidden');
+                studentNameInput.classList.remove('border-rose-500', 'ring-2', 'ring-rose-200');
+            }
+
+            // Check if any questions are unanswered
+            let answeredCount = 0;
+            quizData.forEach((item) => {
+                if (document.querySelector(`input[name="q${item.id}"]:checked`)) {
+                    answeredCount++;
+                }
+            });
+
+            if (answeredCount < 25 && !forceSubmit) {
+                const remaining = 25 - answeredCount;
+                const warningEl = document.getElementById('unanswered-warning');
+                warningEl.innerHTML = `⚠️ तुमचे अद्याप <strong>${remaining}</strong> प्रश्न सोडवायचे बाकी आहेत. तरीही चाचणी सबमिट करायची आहे का?`;
+                warningEl.classList.remove('hidden');
+                document.getElementById('confirm-submit-btn').classList.remove('hidden');
+                return;
+            }
+
+            // Proceed to grade the quiz
+            isSubmitted = true;
+            document.getElementById('unanswered-warning').classList.add('hidden');
+            document.getElementById('submit-container').classList.add('hidden');
+
+            let correctCount = 0;
+            let wrongCount = 0;
+
+            quizData.forEach((item) => {
+                const card = document.getElementById(`question-card-${item.id}`);
+                const badge = document.getElementById(`badge-q${item.id}`);
+                const feedback = document.getElementById(`feedback-q${item.id}`);
+                const selectedRadio = document.querySelector(`input[name="q${item.id}"]:checked`);
+                const selectedVal = selectedRadio ? parseInt(selectedRadio.value, 10) : null;
+
+                // Disable all radio inputs for this question
+                const allRadios = document.querySelectorAll(`input[name="q${item.id}"]`);
+                allRadios.forEach(r => r.disabled = true);
+
+                // Highlight the correct option label in green
+                const correctLabel = document.getElementById(`label_q${item.id}_opt${item.correct}`);
+                if (correctLabel) {
+                    correctLabel.classList.remove('bg-slate-50/60', 'border-slate-200', 'hover:bg-slate-100/80');
+                    correctLabel.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'ring-1', 'ring-emerald-500');
+                }
+
+                if (selectedVal === item.correct) {
+                    // Student answered correctly
+                    correctCount++;
+                    card.classList.remove('border-slate-200');
+                    card.classList.add('border-emerald-400', 'bg-emerald-50/20');
+
+                    badge.className = 'shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300';
+                    badge.textContent = '✅ बरोबर (Correct) +2';
+
+                    feedback.classList.remove('hidden');
+                    feedback.classList.add('border-emerald-200', 'text-emerald-700');
+                    feedback.innerHTML = `✨ उत्तम! तुमचे उत्तर अगदी बरोबर आहे.`;
+                } else {
+                    // Student answered wrongly or skipped
+                    wrongCount++;
+                    card.classList.remove('border-slate-200');
+                    card.classList.add('border-rose-400', 'bg-rose-50/20');
+
+                    badge.className = 'shrink-0 text-xs font-bold px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-300';
+                    badge.textContent = '❌ चूक (Incorrect) 0';
+
+                    // Highlight wrong selected option in red
+                    if (selectedVal !== null) {
+                        const wrongLabel = document.getElementById(`label_q${item.id}_opt${selectedVal}`);
+                        if (wrongLabel) {
+                            wrongLabel.classList.remove('bg-slate-50/60', 'border-slate-200');
+                            wrongLabel.classList.add('bg-rose-100', 'border-rose-500', 'text-rose-900');
+                        }
+                    }
+
+                    const correctOptionText = item.options[item.correct - 1];
+                    const userSelectedText = selectedVal !== null
+                        ? `${selectedVal}) ${item.options[selectedVal - 1]}`
+                        : 'कोणताही पर्याय निवडला नाही (Skipped)';
+
+                    feedback.classList.remove('hidden');
+                    feedback.classList.add('border-rose-200', 'text-rose-800');
+                    feedback.innerHTML = `
+                        <div class="flex flex-col gap-1">
+                            <div>तुमचे उत्तर: <span class="font-semibold text-rose-700">${userSelectedText}</span></div>
+                            <div>बरोबर उत्तर (Correct Answer): <span class="font-bold text-emerald-700">${item.correct}) ${correctOptionText}</span></div>
+                        </div>
+                    `;
+                }
+            });
+
+            // Calculate final scores
+            const totalScore = correctCount * 2;
+            const percentage = Math.round((totalScore / 50) * 100);
+
+            // Populate Scorecard
+            const infoText = studentSchool ? `${studentName} (${studentSchool})` : studentName;
+            document.getElementById('result-student-info').textContent = `विद्यार्थी: ${infoText}`;
+            document.getElementById('score-display').textContent = `${totalScore} / 50`;
+            document.getElementById('correct-count').textContent = `${correctCount} / 25`;
+            document.getElementById('wrong-count').textContent = `${wrongCount} / 25`;
+            document.getElementById('percentage-display').textContent = `${percentage}%`;
+
+            // Performance badge & encouragement message
+            const badgeEl = document.getElementById('result-badge');
+            const msgEl = document.getElementById('encouragement-msg');
+            if (percentage >= 80) {
+                badgeEl.textContent = '🌟 उत्कृष्ट (Excellent)';
+                msgEl.textContent = 'अभिनंदन! तुमची शिष्यवृत्ती परीक्षेची तयारी खूप छान झाली आहे. खाली चुकलेले प्रश्न तपासा.';
+            } else if (percentage >= 50) {
+                badgeEl.textContent = '👍 चांगले (Good)';
+                msgEl.textContent = 'छान प्रयत्न! अधिक सरावासाठी खाली लाल रंगात दाखवलेले चुकलेले प्रश्न व त्यांची बरोबर उत्तरे अभ्यासा.';
+            } else {
+                badgeEl.textContent = '📚 सराव आवश्यक';
+                msgEl.textContent = 'काळजी करू नका! खाली प्रत्येक प्रश्नाचे बरोबर उत्तर दिले आहे, ते नीट वाचून पुन्हा सराव करा.';
+            }
+
+            // Prepare WhatsApp share summary text
+            lastScoreSummary = `*MUDHOJI HIGH SCHOOL, PHALTAN*\n` +
+                `*SCHOLARSHIP ENGLISH PRACTICE F.L.T. 1*\n` +
+                `👤 *नाव:* ${infoText}\n` +
+                `🏆 *गुण:* ${totalScore} / 50 (${percentage}%)\n` +
+                `✅ *बरोबर उत्तरे:* ${correctCount}\n` +
+                `❌ *चुकलेली उत्तरे:* ${wrongCount}`;
+
+            // Lock student inputs
+            studentNameInput.disabled = true;
+            document.getElementById('student-school').disabled = true;
+
+            // Show scorecard and smoothly scroll to top
+            const scorecard = document.getElementById('scorecard-section');
+            scorecard.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Share result via WhatsApp or copy to clipboard
+        function shareResultOnWhatsApp() {
+            if (!lastScoreSummary) return;
+            const whatsappUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(lastScoreSummary)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Reset Quiz to retake
+        function resetQuiz() {
+            isSubmitted = false;
+            lastScoreSummary = "";
+
+            document.getElementById('scorecard-section').classList.add('hidden');
+            document.getElementById('submit-container').classList.remove('hidden');
+            document.getElementById('unanswered-warning').classList.add('hidden');
+            document.getElementById('confirm-submit-btn').classList.add('hidden');
+
+            const nameInput = document.getElementById('student-name');
+            const schoolInput = document.getElementById('student-school');
+            nameInput.disabled = false;
+            schoolInput.disabled = false;
+
+            document.getElementById('progress-counter').textContent = '0/25';
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', renderQuiz);
+    </script>
+</body>
+</html>
